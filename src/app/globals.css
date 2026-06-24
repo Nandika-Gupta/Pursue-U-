@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* PursueU theme tokens. Flip by setting data-theme="dark" on <html>. */
+:root {
+  --pg: #f8fafc; --pg2: #f5f7fe; --sf: #ffffff; --sf2: #f1f5f9;
+  --tx: #0f172a; --tb: #334155; --tm: #475569; --tm2: #64748b; --ts: #94a3b8;
+  --bd: #e2e8f0; --bd2: #f1f5f9; --bdInput: #cbd5e1; --brandSoft: #eef2ff;
+  --navbg: rgba(255, 255, 255, 0.86);
+}
+[data-theme="dark"] {
+  --pg: #0b1120; --pg2: #0e1626; --sf: #161f33; --sf2: #1e283c;
+  --tx: #f1f5f9; --tb: #cbd5e1; --tm: #a8b5c7; --tm2: #94a3b8; --ts: #64748b;
+  --bd: #2a3650; --bd2: #22304a; --bdInput: #33415c; --brandSoft: #1e2746;
+  --navbg: rgba(13, 19, 33, 0.85);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--pg);
+  color: var(--tb);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+::selection { background: #c7d2fe; color: #1e1b4b; }
+input::placeholder { color: var(--ts); }

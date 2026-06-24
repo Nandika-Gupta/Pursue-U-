@@ -1,0 +1,115 @@
+// PursueU — Prisma schema (PostgreSQL)
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id           String            @id @default(cuid())
+  email        String            @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime          @default(now())
+  saved        SavedCollege[]
+  comparisons  SavedComparison[]
+}
+
+model College {
+  id            String         @id // human-readable slug, e.g. "iit-bombay"
+  name          String
+  short         String
+  city          String
+  state         String
+  type          String         // IIT | NIT | IIIT | Private | Government | Medical
+  est           Int
+  nirf          Int
+  rating        Float
+  reviewsCount  Int
+  placementRate Int? // null for medical
+  feesYear      Int
+  feesTotal     Int
+  avgPkg        Int? // rupees, null for medical
+  highPkg       Int?
+  featured      Boolean        @default(false)
+  about         String
+  campus        String
+  students      Int
+  faculty       Int
+  accreditation String
+  exams         String[]
+  tags          String[]
+  recruiters    String[]
+  courses       Course[]
+  reviews       Review[]
+  cutoffs       Cutoff[]
+  savedBy       SavedCollege[]
+
+  @@index([type])
+  @@index([state])
+  @@index([nirf])
+}
+
+model Course {
+  id        String  @id @default(cuid())
+  collegeId String
+  name      String
+  duration  String
+  fees      Int
+  seats     Int
+  college   College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId])
+}
+
+model Review {
+  id        String  @id @default(cuid())
+  collegeId String
+  author    String
+  role      String
+  year      Int
+  rating    Int
+  text      String
+  college   College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId])
+}
+
+// Drives the rank predictor: lowest rank that still secures a seat for the exam.
+model Cutoff {
+  id          String  @id @default(cuid())
+  collegeId   String
+  exam        String
+  closingRank Int
+  college     College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@unique([collegeId, exam])
+  @@index([exam])
+}
+
+model SavedCollege {
+  id        String   @id @default(cuid())
+  userId    String
+  collegeId String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  college   College  @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, collegeId])
+  @@index([userId])
+}
+
+model SavedComparison {
+  id         String   @id @default(cuid())
+  userId     String
+  title      String
+  collegeIds String[]
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
