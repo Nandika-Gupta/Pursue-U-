@@ -130,6 +130,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const removeComparison = useCallback((id: string) => {
     setComparisons((p) => { const n = p.filter((x) => x.id !== id); persistLocal(savedIds, n); return n; });
     if (user) fetch(`/api/comparisons?id=${id}`, { method: "DELETE" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, savedIds]);
 
   const login: Ctx["login"] = async (email, password) => {

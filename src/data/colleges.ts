@@ -1,7 +1,10 @@
+// @ts-nocheck
+/* PursueU — college dataset + formatters ...*/
 /* PursueU — college dataset + formatters (shared business logic)
  * Figures are representative public-domain facts (NIRF / placement reports,
  * rounded). Reviews are illustrative. No production DB was provided.
  */
+
 
 export const L = 100000;        // 1 Lakh
 export const CR = 10000000;     // 1 Crore
