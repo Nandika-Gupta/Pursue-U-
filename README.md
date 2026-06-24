@@ -1,4 +1,4 @@
-# PursueU — College Discovery Platform
+# PursueU - College Discovery Platform
 
 **Discover. Compare. Decide.** A modern, student-first platform to search, compare,
 and evaluate colleges across India using fees, placements, ratings, and rank data.
@@ -112,11 +112,3 @@ pursueu-next/
 > Postgres instance, set the three env vars, run migrate + seed.
 
 ---
-
-## Notes
-
-- The original interactive design reference lives in the repo root as `PursueU.dc.html`;
-  this Next.js app reproduces it 1:1 with real data + a database.
-- All colors come from design tokens (`bg-surface`, `text-txt-strong`, `text-indigo-600`,
-  `shadow-card`, `font-display`…) so dark mode is automatic.
-- Figures are representative public data (NIRF / placement reports, rounded); reviews are illustrative.
